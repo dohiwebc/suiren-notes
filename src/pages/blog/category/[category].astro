@@ -36,7 +36,26 @@ const filtered = sortBlogPostsByDate(
   "newest"
 );
 
-const description = `${category} カテゴリの記事一覧。Suiren Notes。`;
+/** カテゴリ紹介文（一般的な案内文のみ。体験の創作はしない） */
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  "N高":
+    "N高（N高等学校）について書いた記事の一覧です。選んだ理由や入学前後のこと、レポートやスクーリング、テストと単位認定など、現役生の体験をもとにまとめています。",
+  "スクーリング":
+    "スクーリングに参加したときの記録をまとめた記事の一覧です。持ち物や当日の雰囲気など、個人の体験をもとに書いています。",
+  "日常":
+    "通信制高校生の日常について書いた記事の一覧です。一日の過ごし方やバイトとの両立など、日々の記録をまとめています。",
+  "制作":
+    "Web制作について書いた記事の一覧です。サイト作りや制作の進め方などの記録をまとめています。",
+  "進路":
+    "進路について考えたことを書いた記事の一覧です。卒業後のことなど、その時々に考えたことを残しています。",
+  "考えごと":
+    "日々考えたことを書いた記事の一覧です。テーマを決めず、そのときに思ったことを残しています。",
+};
+
+const intro = CATEGORY_DESCRIPTIONS[category];
+const description = intro
+  ? `${intro} Suiren Notes。`
+  : `${category} カテゴリの記事一覧。Suiren Notes。`;
 ---
 
 <Layout
@@ -48,7 +67,13 @@ const description = `${category} カテゴリの記事一覧。Suiren Notes。`;
   <div class="container page-hero">
     <span class="page-hero__label">記録</span>
     <h1 class="page-hero__title">{category}</h1>
-    <p class="page-hero__lead">カテゴリ「{category}」の記事一覧</p>
+    {
+      intro ? (
+        <p class="page-hero__lead">{intro}</p>
+      ) : (
+        <p class="page-hero__lead">カテゴリ「{category}」の記事一覧</p>
+      )
+    }
   </div>
 
   <section class="section container" aria-label="記事一覧">

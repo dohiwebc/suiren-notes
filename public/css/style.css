@@ -1333,6 +1333,14 @@ body.work-modal-open {
 }
 
 .works-price-disclaimer,
+.blog-intro {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--color-text-sub);
+}
+
 .blog-notice {
   margin: 0.75rem 0 0;
   max-width: 36rem;
